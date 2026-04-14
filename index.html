@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乌龟碰碰乐</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="background-music" loop>
+        <source src="Honey Swivel.mp3" type="audio/mpeg">
+      </audio>
+    <audio id="click-sound">
+        <source src="点击盲盒.mp3" type="audio/mpeg">
+      </audio>
+    <audio id="end-sound">
+        <source src="结束结算.mp3" type="audio/mpeg">
+      </audio>
+    <audio id="match-sound">
+        <source src="配对成功.mp3" type="audio/mpeg">
+      </audio>
+    <div class="game-container">
+        <div class="game-title">
+            <img src="豆包.00_00_01_21.Still001.png" alt="乌龟碰碰乐" style="max-width: 100%; height: auto;" />
+        </div>
+        
+        <div id="wish-phase" class="phase">
+            <div class="color-selector" id="color-selector"></div>
+        </div>
+        
+        <div id="game-phase" class="phase hidden">
+            <div class="game-info">
+                <div class="info-box">
+                    <span>幸运色：</span>
+                    <span id="lucky-color-display"></span>
+                </div>
+                <div class="info-box">
+                    <span>剩余盲盒：</span>
+                    <span id="remaining-boxes">8</span>
+                </div>
+                <div class="info-box">
+                    <span>已获盲盒：</span>
+                    <span id="total-boxes">0</span>
+                </div>
+                <button id="restart-btn" class="restart-btn">重新开始</button>
+            </div>
+            
+            <div class="blind-box-area">
+                <div class="blind-boxes" id="blind-boxes"></div>
+            </div>
+            
+            <div class="current-turtle" id="current-turtle"></div>
+            
+            <div class="grid-area">
+                <h3>九宫格</h3>
+                <div class="nine-grid" id="nine-grid"></div>
+            </div>
+            
+            <div class="message-area" id="message-area"></div>
+            
+            <div class="rewards-area" id="rewards-area">
+                <h3>奖励记录</h3>
+                <div id="rewards-list"></div>
+            </div>
+        </div>
+        
+        <div id="end-phase" class="phase hidden">
+            <h2>🎉 游戏结束！🎉</h2>
+            <div class="final-stats" id="final-stats"></div>
+            <button id="play-again-btn" class="restart-btn">再玩一次</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

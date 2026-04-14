@@ -1,0 +1,800 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+body {
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.game-container {
+    background: #fff9f0;
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    width: 100%;
+    border: 4px solid #ffd3b6;
+    position: relative;
+    overflow: hidden;
+}
+
+.game-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(255, 154, 158, 0.1),
+        rgba(255, 154, 158, 0.1) 10px,
+        rgba(255, 154, 158, 0.05) 10px,
+        rgba(255, 154, 158, 0.05) 20px
+    );
+    z-index: 0;
+    animation: float 20s linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+.game-title {
+    text-align: center;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.game-title img {
+    max-width: 140px;
+    height: auto;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    40% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+    60% {
+        transform: translateY(-5px) rotate(-2deg);
+    }
+}
+
+h1 {
+    text-align: center;
+    color: #ff6b6b;
+    margin-bottom: 20px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    font-weight: bold;
+}
+
+h2 {
+    text-align: center;
+    color: #4ecdc4;
+    margin-bottom: 15px;
+    font-size: 1.8em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+h3 {
+    color: #45b7d1;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.hint {
+    text-align: center;
+    color: #ff6b6b;
+    margin-bottom: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.phase {
+    display: block;
+}
+
+.phase.hidden {
+    display: none;
+}
+
+.color-selector {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 500px;
+    margin: 0 auto 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.color-option {
+    aspect-ratio: 1;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: #ffffff;
+    border: 3px solid #ffd3b6;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.color-option::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
+    transform: rotate(45deg);
+    animation: shine 3s ease-in-out infinite;
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%) rotate(45deg);
+    }
+    100% {
+        transform: translateX(100%) rotate(45deg);
+    }
+}
+
+.color-option:hover {
+    transform: translateY(-8px) scale(1.05) rotate(5deg);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    background: #fff5f5;
+    border-color: #ff9a9e;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #ffedeb;
+    padding: 15px;
+    border-radius: 20px;
+    border: 3px solid #ffd3b6;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.game-info::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
+    animation: float 10s ease-in-out infinite;
+}
+
+.info-box {
+    font-size: 1.1em;
+    color: #ff6b6b;
+    font-weight: bold;
+    background: #ffffff;
+    padding: 8px 15px;
+    border-radius: 15px;
+    border: 2px solid #ffd3b6;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.info-box:hover {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.restart-btn {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+}
+
+.restart-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(255, 107, 107, 0.6);
+}
+
+.blind-box-area {
+    margin-bottom: 15px;
+    text-align: center;
+    background: #f9f7f7;
+    padding: 15px;
+    border-radius: 20px;
+    border: 3px solid #ffd3b6;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.blind-boxes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 400px;
+    margin: 0 auto 10px;
+    min-height: 180px;
+    position: relative;
+    z-index: 1;
+}
+
+.blind-box {
+    aspect-ratio: 1;
+    background: white;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: bounce 0.5s ease-in-out infinite alternate;
+    border: 3px solid #ffd3b6;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    min-height: 60px;
+    min-width: 60px;
+}
+
+.blind-box::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
+    animation: shine 3s ease-in-out infinite;
+}
+
+.blind-box:hover {
+    transform: scale(1.1) rotate(5deg) translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+    .blind-box {
+        min-height: 65px;
+        min-width: 65px;
+    }
+}
+
+@media (max-width: 480px) {
+    .blind-box {
+        min-height: 60px;
+        min-width: 60px;
+    }
+}
+
+.blind-box:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.blind-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('玩具乌龟设计 (32).png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+@keyframes bounce {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+    to {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+.current-turtle {
+    text-align: center;
+    margin-bottom: 15px;
+    min-height: 130px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 25px;
+    border: 3px solid #ffd3b6;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+}
+
+.current-turtle .turtle-display.show {
+    animation: popIn 0.6s;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0) rotate(-30deg);
+    }
+    50% {
+        transform: scale(1.3) rotate(15deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.current-turtle .turtle-display {
+    padding: 20px;
+    border-radius: 20px;
+    background: #fff5f5;
+    border: 2px solid #ffd3b6;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.grid-area {
+    margin-bottom: 15px;
+    text-align: center;
+    background: #f9f7f7;
+    padding: 15px;
+    border-radius: 20px;
+    border: 3px solid #ffd3b6;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.grid-area::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
+    animation: float 10s ease-in-out infinite;
+}
+
+.nine-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 350px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.grid-cell {
+    aspect-ratio: 1;
+    background: #ffffff;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s;
+    border: 3px solid #ffd3b6;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.grid-cell:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.grid-cell.has-turtle {
+    background: #fff5f5;
+    box-shadow: 0 8px 20px rgba(255, 107, 107, 0.2);
+    animation: turtlePopIn 0.4s;
+}
+
+@keyframes turtlePopIn {
+    0% {
+        transform: scale(0);
+    }
+    70% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.grid-cell.removing {
+    animation: remove 0.6s forwards;
+}
+
+@keyframes remove {
+    0% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2) rotate(180deg);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.message-area {
+    text-align: center;
+    margin-bottom: 15px;
+    min-height: 70px;
+    background: #ffffff;
+    border-radius: 20px;
+    border: 3px solid #ffd3b6;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.message-area::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
+    animation: float 10s ease-in-out infinite;
+}
+
+.message {
+    padding: 15px 20px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    animation: slideDown 0.4s;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border: 2px solid #ffd3b6;
+    position: relative;
+    z-index: 1;
+    transform: rotate(-1deg);
+    transition: transform 0.3s;
+}
+
+.message:hover {
+    transform: rotate(1deg) scale(1.05);
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-30px) scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.message.success {
+    background: #ffcccc;
+    color: #ff6b6b;
+    border-color: #ff9a9e;
+}
+
+.message.warning {
+    background: #fff3cd;
+    color: #ff6b6b;
+    border-color: #ffd3b6;
+}
+
+.message.info {
+    background: #e3f2fd;
+    color: #45b7d1;
+    border-color: #4ecdc4;
+}
+
+.rewards-area {
+    background: #ffedeb;
+    padding: 20px;
+    border-radius: 20px;
+    border: 3px solid #ffd3b6;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.rewards-area::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
+    animation: float 10s ease-in-out infinite;
+}
+
+#rewards-list {
+    max-height: 150px;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 10px;
+    border: 2px solid #ffd3b6;
+    position: relative;
+    z-index: 1;
+}
+
+.reward-item {
+    padding: 10px 15px;
+    background: #fff5f5;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    font-size: 1em;
+    font-weight: bold;
+    color: #ff6b6b;
+    border: 1px solid #ffd3b6;
+    animation: rewardPopIn 0.3s;
+    transform: rotate(-1deg);
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.reward-item:hover {
+    transform: rotate(1deg) scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes rewardPopIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.final-stats {
+    text-align: center;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    border: 3px solid #ffd3b6;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.final-stats p {
+    margin: 10px 0;
+    font-size: 1.2em;
+    color: #ff6b6b;
+    font-weight: bold;
+    background: #fff5f5;
+    padding: 10px 15px;
+    border-radius: 15px;
+    border: 2px solid #ffd3b6;
+    display: inline-block;
+    margin: 5px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .game-container {
+        padding: 15px;
+        margin: 10px;
+        border-radius: 20px;
+    }
+    
+    .game-title {
+        margin-bottom: 15px;
+    }
+    
+    .game-title img {
+        max-width: 120px;
+    }
+    
+    h1 {
+        font-size: 1.8em;
+        margin-bottom: 15px;
+    }
+    
+    h2 {
+        font-size: 1.4em;
+        margin-bottom: 12px;
+    }
+    
+    h3 {
+        font-size: 1.1em;
+        margin-bottom: 8px;
+    }
+    
+    .color-selector {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        max-width: 350px;
+    }
+    
+    .color-option {
+        aspect-ratio: 1;
+    }
+    
+    .color-option img {
+        width: 60px !important;
+        height: 60px !important;
+    }
+    
+    .game-info {
+        flex-direction: column;
+        gap: 8px;
+        padding: 15px;
+    }
+    
+    .info-box {
+        font-size: 0.9em;
+        padding: 6px 12px;
+        text-align: center;
+    }
+    
+    .restart-btn {
+        font-size: 1em;
+        padding: 10px 20px;
+        width: 100%;
+        max-width: 200px;
+    }
+    
+    .blind-boxes {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        max-width: 320px;
+        min-height: 160px;
+    }
+    
+    .blind-box {
+        aspect-ratio: 1;
+    }
+    
+    .blind-box::before {
+        background-size: 80%;
+    }
+    
+    .current-turtle {
+        min-height: 120px;
+        padding: 15px;
+    }
+    
+    .current-turtle .turtle-display img {
+        width: 100px !important;
+        height: 100px !important;
+    }
+    
+    .nine-grid {
+        gap: 8px;
+        max-width: 280px;
+    }
+    
+    .grid-cell {
+        aspect-ratio: 1;
+    }
+    
+    .grid-cell img {
+        width: 60px !important;
+        height: 60px !important;
+    }
+    
+    .message-area {
+        min-height: 60px;
+        padding: 10px;
+    }
+    
+    .message {
+        padding: 10px 15px;
+        font-size: 0.9em;
+    }
+    
+    .rewards-area {
+        padding: 15px;
+    }
+    
+    #rewards-list {
+        max-height: 120px;
+    }
+    
+    .reward-item {
+        font-size: 0.9em;
+        padding: 8px 12px;
+    }
+    
+    .final-stats {
+        padding: 15px;
+    }
+    
+    .final-stats p {
+        font-size: 1em;
+        padding: 8px 12px;
+        margin: 4px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5em;
+    }
+    
+    h2 {
+        font-size: 1.2em;
+    }
+    
+    .color-selector {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+    
+    .color-option img {
+        width: 50px !important;
+        height: 50px !important;
+    }
+    
+    .blind-boxes {
+        gap: 8px;
+        max-width: 280px;
+    }
+    
+    .current-turtle .turtle-display img {
+        width: 80px !important;
+        height: 80px !important;
+    }
+    
+    .nine-grid {
+        gap: 6px;
+        max-width: 240px;
+    }
+    
+    .grid-cell img {
+        width: 50px !important;
+        height: 50px !important;
+    }
+}
